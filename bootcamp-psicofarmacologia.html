@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bootcamp de Psicofarmacologia</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #181c24;
+    --border: #1e2330;
+    --accent: #4af0c4;
+    --accent2: #7b6eff;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --muted2: #4b5568;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d1117 0%, #111827 50%, #0f1623 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(74,240,196,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: 10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(123,110,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+    position: relative;
+  }
+  .header h1 span { color: var(--accent); }
+  .header-sub {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    font-weight: 300;
+  }
+  .header-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .meta-pill.active { color: var(--accent); border-color: rgba(74,240,196,0.3); background: rgba(74,240,196,0.05); }
+
+  /* NAV */
+  .nav-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    padding: 0.9rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+  /* MODULE OVERVIEW */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .module-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--card-color, var(--accent));
+    transition: width 0.2s;
+  }
+  .module-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+  .module-card:hover::before { width: 5px; }
+  .module-num {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--card-color, var(--accent));
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .module-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+  .module-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+  .module-drugs {
+    display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.8rem;
+  }
+  .drug-tag {
+    font-size: 0.58rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* CONTENT PAGE */
+  .content-page { display: none; }
+  .content-page.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--border);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 2rem;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+  .back-btn:hover { color: var(--text); border-color: var(--muted2); }
+
+  .disorder-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .disorder-category {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .disorder-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .disorder-subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-top: 0.4rem;
+    font-weight: 300;
+  }
+
+  .section-block {
+    margin-bottom: 2rem;
+  }
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(74,240,196,0.15);
+  }
+
+  .info-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem;
+    font-size: 0.82rem;
+    color: #c5cad8;
+    line-height: 1.7;
+  }
+  .info-box p + p { margin-top: 0.7rem; }
+  .info-box strong { color: var(--text); font-weight: 500; }
+
+  /* DRUG CARDS */
+  .drugs-list { display: flex; flex-direction: column; gap: 1rem; }
+  .drug-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .drug-card-header {
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .drug-card-header:hover { background: rgba(255,255,255,0.02); }
+  .drug-class-badge {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+  .drug-names { flex: 1; }
+  .drug-scientific {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .drug-commercial {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    letter-spacing: 0.05em;
+  }
+  .drug-commercial span {
+    display: inline-block;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.15rem 0.4rem;
+    margin: 0.1rem 0.15rem 0.1rem 0;
+  }
+  .expand-icon {
+    color: var(--muted2);
+    font-size: 1rem;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  .drug-card.open .expand-icon { transform: rotate(180deg); color: var(--accent); }
+
+  .drug-card-body {
+    display: none;
+    padding: 0 1.2rem 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+  .drug-card.open .drug-card-body { display: block; animation: fadeIn 0.2s ease; }
+
+  .mech-title {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin: 1rem 0 0.5rem;
+  }
+  .mech-text {
+    font-size: 0.8rem;
+    color: #b0b8cc;
+    line-height: 1.75;
+  }
+  .mech-text strong { color: var(--text); font-weight: 500; }
+
+  .indication-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+  .ind-badge {
+    font-size: 0.62rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .warning-box {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    background: rgba(255,107,107,0.06);
+    border: 1px solid rgba(255,107,107,0.2);
+    font-size: 0.75rem;
+    color: #ff9a9a;
+    line-height: 1.6;
+  }
+  .warning-box::before { content: '⚠ '; }
+
+  /* COLORS per class */
+  .badge-ssri { background: rgba(74,240,196,0.1); color: #4af0c4; border: 1px solid rgba(74,240,196,0.25); }
+  .badge-snri { background: rgba(123,110,255,0.1); color: #9b8fff; border: 1px solid rgba(123,110,255,0.25); }
+  .badge-tca { background: rgba(255,193,7,0.1); color: #ffd166; border: 1px solid rgba(255,193,7,0.25); }
+  .badge-imao { background: rgba(255,107,107,0.1); color: #ff8e8e; border: 1px solid rgba(255,107,107,0.25); }
+  .badge-atipico { background: rgba(255,149,0,0.1); color: #ffaa44; border: 1px solid rgba(255,149,0,0.25); }
+  .badge-benzo { background: rgba(100,200,255,0.1); color: #64c8ff; border: 1px solid rgba(100,200,255,0.25); }
+  .badge-tipico { background: rgba(200,100,255,0.1); color: #cc88ff; border: 1px solid rgba(200,100,255,0.25); }
+  .badge-estab { background: rgba(74,240,196,0.08); color: #6ee7c8; border: 1px solid rgba(74,240,196,0.2); }
+  .badge-psicoest { background: rgba(255,200,0,0.1); color: #ffd700; border: 1px solid rgba(255,200,0,0.25); }
+  .badge-outros { background: rgba(160,160,180,0.1); color: #aab0c0; border: 1px solid rgba(160,160,180,0.2); }
+  .badge-alfa2 { background: rgba(50,180,255,0.1); color: #66ccff; border: 1px solid rgba(50,180,255,0.25); }
+
+  /* NEUROTRANSMITTER DIAGRAM */
+  .nt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+  .nt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .nt-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .nt-role { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--muted2);
+    letter-spacing: 0.05em;
+    margin-top: 4rem;
+  }
+  .footer span { color: var(--accent3); }
+
+  /* Progress bar */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  @media (max-width: 600px) {
+    .main { padding: 1rem; }
+    .header { padding: 1.5rem 1rem; }
+    .nav-btn { padding: 0.8rem 0.8rem; font-size: 0.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">Bootcamp Clínico · Módulo Farmacológico</div>
+  <h1>Psico<span>farmacologia</span><br>& Mecanismos de Ação</h1>
+  <div class="header-sub">Do receptor ao comportamento — guia objetivo para a prática clínica</div>
+  <div class="header-meta">
+    <span class="meta-pill active">12 Módulos</span>
+    <span class="meta-pill">+60 Fármacos</span>
+    <span class="meta-pill">Mecanismos de Ação</span>
+    <span class="meta-pill">Nomes Comerciais (BR)</span>
+  </div>
+</div>
+
+<div class="nav-bar" id="navBar">
+  <button class="nav-btn active" onclick="showPage('home')">Início</button>
+  <button class="nav-btn" onclick="showPage('intro')">Neurotransmissores</button>
+  <button class="nav-btn" onclick="showModule(0)">Depressão</button>
+  <button class="nav-btn" onclick="showModule(1)">Ansiedade</button>
+  <button class="nav-btn" onclick="showModule(2)">Pânico / TOC</button>
+  <button class="nav-btn" onclick="showModule(3)">Bipolar</button>
+  <button class="nav-btn" onclick="showModule(4)">Esquizofrenia</button>
+  <button class="nav-btn" onclick="showModule(5)">Borderline / Dissociativo</button>
+  <button class="nav-btn" onclick="showModule(6)">TDAH / Neurodesenv.</button>
+  <button class="nav-btn" onclick="showModule(7)">Autismo / DI</button>
+</div>
+
+<div class="main">
+
+<!-- HOME -->
+<div id="page-home" class="content-page active">
+  <div style="margin-bottom:2rem;">
+    <p style="font-size:0.8rem;color:var(--muted);line-height:1.8;max-width:700px;">
+      Este bootcamp cobre os principais transtornos psiquiátricos, seus substratos neurobiológicos e os psicofármacos utilizados — com ênfase em <strong style="color:var(--text)">mecanismo de ação</strong>, indicações e nomes comerciais disponíveis no Brasil. Clique em qualquer módulo para iniciar.
+    </p>
+  </div>
+  <div class="modules-grid" id="modulesGrid"></div>
+</div>
+
+<!-- INTRO: NEUROTRANSMISSORES -->
+<div id="page-intro" class="content-page">
+  <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+  <div class="disorder-header">
+    <div class="disorder-category" style="color:var(--accent)">Módulo 0 · Base Neurobiológica</div>
+    <div class="disorder-title">Neurotransmissores e Receptores</div>
+    <div class="disorder-subtitle">Os alvos moleculares de todos os psicofármacos</div>
+  </div>
+  <div class="section-block">
+    <div class="section-label">Principais sistemas</div>
+    <div class="nt-grid">
+      <div class="nt-card">
+        <div class="nt-name" style="color:#4af0c4">Serotonina (5-HT)</div>
+        <div class="nt-role">Regula humor, sono, apetite, cognição e impulsividade. Déficit ligado a depressão, ansiedade e TOC. Receptores: 5-HT1A, 5-HT2A, 5-HT3, 5-HT4...</div>
+      </div>
+      <div class="nt-card">
+        <div class="nt-name" style="color:#7b6eff">Dopamina (DA)</div>
+        <div class="nt-role">Motivação, recompensa, movimento, cognição executiva. Excesso (via mesolímbica) → psicose. Déficit (via mesocortical) → sintomas negativos e cognitivos.</div>
+      </div>
+      <div class="nt-card">
+        <div class="nt-name" style="color:#64c8ff">Noradrenalina (NE)</div>
+        <div class="nt-role">Alerta, atenção, resposta ao estresse, humor. Déficit → depressão e dificuldade de concentração. Receptores α1, α2, β.</div>
+      </div>
+      <div class="nt-card">
+        <div class="nt-name" style="color:#ffd166">GABA</div>
+        <div class="nt-role">Principal neurotransmissor inibitório do SNC. Déficit de ação GABAérgica → ansiedade, convulsões, insônia. Alvo de benzodiazepínicos e barbitúricos.</div>
+      </div>
+      <div class="nt-card">
+        <div class="nt-name" style="color:#ff8e8e">Glutamato</div>
+        <div class="nt-role">Principal NT excitatório. Hiper-ativação → excitotoxicidade, psicose (hipótese NMDA da esquizofrenia). Receptores NMDA, AMPA, mGluR.</div>
+      </div>
+      <div class="nt-card">
+        <div class="nt-name" style="color:#ffaa44">Acetilcolina (ACh)</div>
+        <div class="nt-role">Memória, aprendizagem, atenção (via nicotínico e muscarínico). Déficit → comprometimento cognitivo. Efeitos anticolinérgicos = RAM comum de TCAs.</div>
+      </div>
+      <div class="nt-card">
+        <div class="nt-name" style="color:#aab0c0">Histamina (H1)</div>
+        <div class="nt-role">Regulação do sono-vigília e apetite. Bloqueio H1 → sedação e ganho de peso (efeito de vários antipsicóticos e antidepressivos).</div>
+      </div>
+      <div class="nt-card">
+        <div class="nt-name" style="color:#66ccff">Opioide Endógeno</div>
+        <div class="nt-role">Analgesia, humor, modulação emocional. Sistema alvo de opioides exógenos. Envolvido no borderline (automutilação e dissociação).</div>
+      </div>
+    </div>
+  </div>
+  <div class="section-block">
+    <div class="section-label">Princípio fundamental da psicofarmacologia</div>
+    <div class="info-box">
+      <p>A maioria dos psicofármacos age em <strong>transportadores de recaptação</strong> (bloqueando-os → mais NT na fenda sináptica), <strong>receptores pós-sinápticos</strong> (agonismo ou antagonismo), ou <strong>enzimas de degradação</strong> (inibindo MAO, por ex.).</p>
+      <p><strong>Regra prática:</strong> O efeito clínico de um fármaco = soma de todos os seus perfis receptor. Um antipsicótico atípico que bloqueia D2 + 5-HT2A + H1 terá perfil antipsicótico + menos SEP + sedação. Entender cada receptor = prever efeitos e RAM.</p>
+      <p><strong>Latência terapêutica:</strong> A maioria dos antidepressivos e estabilizadores de humor exige 2–6 semanas para efeito pleno, pois dependem de neuroadaptação (dessensibilização de autorreceptores, neuroplasticidade, etc.) — não apenas da ocupação imediata dos receptores.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE PAGES -->
+<div id="page-module" class="content-page">
+  <button class="back-btn" onclick="showPage('home')">← Voltar aos módulos</button>
+  <div id="moduleContent"></div>
+</div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  <div>Bootcamp de Psicofarmacologia · Uso educacional / formação clínica</div>
+  <div style="margin-top:0.4rem;">Prescrição de psicofármacos é ato médico. Dosagens devem ser ajustadas individualmente. <span>Sempre consultar bula e literatura atualizada.</span></div>
+</div>
+
+<script>
+const MODULES = [
+  {
+    title: "Transtornos Depressivos",
+    subtitle: "Depressão Maior, Distimia, Depressão Bipolar",
+    color: "#4af0c4",
+    category: "Módulo 1",
+    tags: ["Fluoxetina", "Sertralina", "Escitalopram", "Venlafaxina", "Bupropiona"],
+    overview: `Os transtornos depressivos são caracterizados por humor deprimido persistente, anedonia, alterações vegetativas (sono, apetite, energia) e ideação suicida. A neurobiologia envolve déficit funcional de serotonina, noradrenalina e dopamina nas vias mesolímbica e cortical, além de alterações do eixo HPA (cortisol elevado), neuroinflamação e redução de BDNF (fator neurotrófico derivado do cérebro).`,
+    pathophysiology: `A <strong>hipótese monoaminérgica</strong> (déficit de 5-HT, NE e DA) foi o modelo central por décadas. Hoje sabe-se que é mais complexo: há disfunção do eixo HPA, neuroinflamação com aumento de citocinas pró-inflamatórias (IL-6, TNF-α), redução de neurogênese hipocampal e, possivelmente, disfunção glutamatérgica (daí a ação rápida da cetamina). O objetivo do tratamento não é apenas restaurar monoaminas, mas promover <strong>neuroplasticidade</strong> — daí a latência de semanas.`,
+    drugs: [
+      {
+        scientific: "Fluoxetina",
+        commercial: ["Prozac", "Daforin", "Eufor"],
+        class: "ISRS", badge: "badge-ssri",
+        mechanism: `<strong>Inibidor Seletivo da Recaptação de Serotonina (ISRS).</strong> Bloqueia o transportador SERT, impedindo a reentrada de 5-HT no neurônio pré-sináptico → aumento de 5-HT na fenda sináptica. Com o tempo, há dessensibilização de autorreceptores 5-HT1A (que normalmente freiam a liberação de serotonina), potencializando ainda mais o efeito. 
+        
+        <strong>Por que funciona na depressão:</strong> restaura a sinalização serotoninérgica em circuitos límbicos e pré-frontais envolvidos na regulação do humor. Também promove neuroplasticidade via aumento de BDNF.
+        
+        <strong>Meia-vida longa (~1–4 dias + metabólito ativo norfluoxetina ~4–16 dias)</strong> → menor síndrome de descontinuação, útil para pacientes com adesão irregular.`,
+        indications: ["Depressão Maior", "TOC", "Bulimia Nervosa", "TP com Agorafobia", "TEPT"],
+        warning: "Síndrome serotoninérgica ao combinar com IMAOs, tramadol ou lítio em doses altas. Ativação inicial pode aumentar ansiedade nas primeiras semanas. Pode aumentar impulsividade em jovens (black box warning FDA)."
+      },
+      {
+        scientific: "Sertralina",
+        commercial: ["Zoloft", "Assert", "Tolrest"],
+        class: "ISRS", badge: "badge-ssri",
+        mechanism: `<strong>ISRS</strong> com mecanismo idêntico à fluoxetina (bloqueio do SERT), mas com perfil receptor ligeiramente diferente: menor interação com receptores sigma-1 e dopaminérgico. Meia-vida intermediária (~26h). Mínimas interações farmacológicas → primeira escolha em polifarmácia e na gestação (melhor perfil de segurança documentado).`,
+        indications: ["Depressão", "TOC", "TEPT", "Fobia Social", "Transtorno de Pânico", "Síndrome Pré-Menstrual"],
+        warning: "Pode causar disfunção sexual (ejaculação retardada, anorgasmia) — efeito de classe dos ISRS por ação em receptores 5-HT2."
+      },
+      {
+        scientific: "Escitalopram",
+        commercial: ["Lexapro", "Cipralex"],
+        class: "ISRS", badge: "badge-ssri",
+        mechanism: `<strong>ISRS de alta seletividade</strong> — isômero ativo do citalopram. Além de bloquear o sítio primário do SERT, também se liga a um sítio alostérico, aumentando ainda mais a inibição de recaptação. Efeitos colaterais menores que antidepressivos mais antigos. Uma das melhores tolerabilidades da classe.`,
+        indications: ["Depressão", "TAG", "Fobia Social"],
+        warning: "Cuidado com prolongamento de QTc em doses altas (≥40mg) — ECG em pacientes cardiopatas."
+      },
+      {
+        scientific: "Venlafaxina",
+        commercial: ["Efexor XR", "Venlift"],
+        class: "IRSN", badge: "badge-snri",
+        mechanism: `<strong>Inibidor da Recaptação de Serotonina e Noradrenalina (IRSN).</strong> Em doses baixas (75mg) age principalmente no SERT (como ISRS). Com o aumento da dose (≥150mg), recruta inibição do NET (transportador de noradrenalina), adicionando componente noradrenérgico — melhor para dor, fadiga e concentração. <strong>Dupla ação 5-HT + NE → maior eficácia em depressões graves e com dor crônica.</strong>`,
+        indications: ["Depressão Maior grave", "TAG", "Fobia Social", "TP", "Dor Neuropática", "Fibromialgia"],
+        warning: "Pode elevar pressão arterial (efeito NE). Síndrome de descontinuação intensa (meia-vida curta ~5h) — reduzir gradualmente. Nunca combinar com IMAO."
+      },
+      {
+        scientific: "Duloxetina",
+        commercial: ["Cymbalta", "Cymbi"],
+        class: "IRSN", badge: "badge-snri",
+        mechanism: `<strong>IRSN</strong> com bloqueio equilibrado de SERT e NET desde doses iniciais (diferente da venlafaxina). Particularmente eficaz em depressão com componente doloroso, pois a noradrenalina modula vias descendentes inibitórias da dor na medula espinal. Também útil em incontinência urinária de esforço (ação NE no esfíncter uretral).`,
+        indications: ["Depressão c/ dor", "TAG", "Fibromialgia", "Neuropatia Diabética", "Dor Lombar Crônica"],
+        warning: "Hepatotoxicidade rara mas reportada — evitar em hepatopatas. Náuseas na introdução."
+      },
+      {
+        scientific: "Bupropiona",
+        commercial: ["Wellbutrin", "Zyban", "Bup"],
+        class: "Atípico (IRND)", badge: "badge-atipico",
+        mechanism: `<strong>Inibidor da Recaptação de Noradrenalina e Dopamina (IRND).</strong> Não age na serotonina → sem disfunção sexual (grande vantagem) e sem ganho de peso (frequentemente perda). Mecanismo dopaminérgico explica eficácia em motivação, anedonia, concentração e cessação do tabagismo (reduz craving nicotínico). Também fraco antagonista nicotínico.`,
+        indications: ["Depressão c/ anedonia/fadiga", "TDAH (off-label)", "Cessação do tabagismo", "Depressão Bipolar (associado a estabilizador)"],
+        warning: "Reduz limiar convulsivo dose-dependente — contraindicado em histórico de convulsões, bulimia e anorexia (risco de epilepsia). Pode causar agitação e insônia."
+      },
+      {
+        scientific: "Mirtazapina",
+        commercial: ["Remeron", "Mirtaz"],
+        class: "NaSSA", badge: "badge-atipico",
+        mechanism: `<strong>Antagonista Noradrenérgico e Serotoninérgico Específico (NaSSA).</strong> Bloqueia autorreceptores α2 pré-sinápticos → libera o freio inibitório na liberação de 5-HT e NE → aumento de ambos. Também bloqueia receptores 5-HT2 e 5-HT3 pós-sinápticos → menos náusea e disfunção sexual vs. ISRS. Potente antagonista H1 → sedação e estimulação do apetite. <strong>Ideal para depressão com insônia, anorexia e perda de peso.</strong>`,
+        indications: ["Depressão c/ insônia", "Depressão c/ perda de peso", "Náusea induzida por quimioterapia (off-label)"],
+        warning: "Ganho de peso e sedação são os principais efeitos adversos. Paradoxalmente, em doses baixas a sedação é maior (efeito H1 dominante)."
+      },
+      {
+        scientific: "Amitriptilina",
+        commercial: ["Amitril", "Tryptanol"],
+        class: "Antidepressivo Tricíclico", badge: "badge-tca",
+        mechanism: `<strong>Tricíclico (TCA).</strong> Inibe recaptação de 5-HT e NE (efeito antidepressivo), mas também bloqueia receptores H1 (sedação), muscarínicos M1 (boca seca, constipação, retenção urinária, confusão) e α1-adrenérgicos (hipotensão ortostática). Bloqueio de canais de Na+ cardíacos → arritmias em superdose. Muito eficaz, mas tolerabilidade inferior. Hoje usado principalmente em <strong>dor crônica, enxaqueca e insônia</strong>.`,
+        indications: ["Depressão grave refratária", "Dor neuropática", "Enxaqueca (profilaxia)", "Fibromialgia", "Insônia"],
+        warning: "Cardiotóxico em superdose (lethal in overdose) — evitar em pacientes com risco suicida. Contraindicado em IAM recente, glaucoma, HPB. ECG antes de iniciar."
+      },
+      {
+        scientific: "Tranilcipromina / Fenelzina",
+        commercial: ["Parnate (Tranilcipromina)", "Nardil (Fenelzina)"],
+        class: "IMAO", badge: "badge-imao",
+        mechanism: `<strong>Inibidores da Monoamina Oxidase (IMAO) irreversíveis.</strong> Bloqueiam a MAO-A e MAO-B → reduzem a degradação de 5-HT, NE e DA → grandes aumentos de monoaminas. Reservados para depressão refratária. <strong>Restrição dietética obrigatória:</strong> tiramina de alimentos fermentados (queijos, vinho, embutidos) não é degradada → crise hipertensiva grave (risco de AVC).`,
+        indications: ["Depressão atípica refratária", "Depressão ansiosa refratária"],
+        warning: "NUNCA combinar com ISRS/IRSN (síndrome serotoninérgica fatal). Intervalo de washout obrigatório (14 dias). Crise hipertensiva com tiramina. Uso restrito a especialistas."
+      }
+    ]
+  },
+  {
+    title: "Transtornos de Ansiedade",
+    subtitle: "TAG, Fobia Social, TEPT, Ansiedade Generalizada",
+    color: "#7b6eff",
+    category: "Módulo 2",
+    tags: ["Escitalopram", "Venlafaxina", "Benzodiazepínicos", "Buspirona", "Pregabalina"],
+    overview: `Os transtornos de ansiedade compartilham hiperatividade da amígdala e do eixo HPA, com déficit na regulação do córtex pré-frontal. O substrato neurobiológico envolve desequilíbrio entre sistemas GABAérgico (inibitório), noradrenérgico (alarme), serotoninérgico e glutamatérgico. O tratamento de primeira linha são os ISRS/IRSN (longo prazo) e benzodiazepínicos para crises agudas.`,
+    pathophysiology: `A amígdala é o centro do alarme do cérebro — em transtornos de ansiedade, ela está cronicamente hiperativada, gerando respostas de luta-fuga mesmo sem perigo real. O CPFM (córtex pré-frontal medial) normalmente "freia" a amígdala via GABA e 5-HT. Os ISRS potencializam essa via inibitória ao longo do tempo. Benzodiazepínicos potencializam o GABA diretamente → alívio imediato mas sem tratar a causa.`,
+    drugs: [
+      {
+        scientific: "Clonazepam",
+        commercial: ["Rivotril", "Clonotril"],
+        class: "Benzodiazepínico", badge: "badge-benzo",
+        mechanism: `<strong>Benzodiazepínico (BZD).</strong> Potencializa o receptor GABA-A (canal de Cl⁻) → maior entrada de cloreto → hiperpolarização neuronal → efeito inibitório generalizado no SNC. Não ativa o receptor diretamente, mas <strong>aumenta a frequência de abertura do canal</strong> na presença de GABA. Efeito ansiolítico, anticonvulsivante, miorrelaxante e sedativo-hipnótico. Meia-vida longa (18–50h) → boa cobertura, menos rebote.`,
+        indications: ["Ansiedade aguda", "TAG (curto prazo)", "TP (adjuvante)", "Epilepsia", "Acatisia por antipsicóticos"],
+        warning: "Dependência física e tolerância em uso crônico. Risco de abuso. Sedação, amnésia e quedas (idosos). Síndrome de abstinência grave (convulsões) se retirada abrupta. NÃO é tratamento de primeira linha para ansiedade crônica — usar ISRS/IRSN."
+      },
+      {
+        scientific: "Alprazolam",
+        commercial: ["Frontal", "Xanax"],
+        class: "Benzodiazepínico", badge: "badge-benzo",
+        mechanism: `<strong>BZD de alta potência e meia-vida curta (~12h).</strong> Mesmo mecanismo no GABA-A. Alta potência = maior risco de dependência. Muito utilizado no Brasil para transtorno de pânico. Efeito rápido (30–60 min). <strong>Limitação:</strong> ansiedade de rebote entre doses, retirada difícil.`,
+        indications: ["Transtorno de Pânico", "Ansiedade aguda"],
+        warning: "Alto potencial de dependência e síndrome de abstinência. Nunca combinar com opioides (risco de depressão respiratória fatal). Evitar em idosos."
+      },
+      {
+        scientific: "Buspirona",
+        commercial: ["Buspar", "Ansitec"],
+        class: "Ansiolítico não-BZD", badge: "badge-outros",
+        mechanism: `<strong>Agonista parcial do receptor 5-HT1A</strong> (pré e pós-sináptico) e agonista parcial D2. Age nos receptores 5-HT1A dos núcleos da rafe (pré-sinápticos → reduz disparo serotoninérgico inicialmente) e no hipocampo/amígdala (pós-sinápticos → efeito ansiolítico). Sem ação GABAérgica → <strong>sem sedação, sem dependência, sem amnésia.</strong> Latência de 2–4 semanas para efeito pleno.`,
+        indications: ["TAG (crônico)", "Ansiedade em pacientes com histórico de abuso de substâncias"],
+        warning: "Não serve para crises agudas. Pacientes acostumados a BZDs podem não sentir efeito subjetivo imediato e abandonar o tratamento precocemente."
+      },
+      {
+        scientific: "Pregabalina",
+        commercial: ["Lyrica", "Prebictal"],
+        class: "Anticonvulsivante / Ansiolítico", badge: "badge-estab",
+        mechanism: `<strong>Liga-se à subunidade α2δ dos canais de cálcio voltagem-dependentes</strong> no SNC → reduz a liberação de neurotransmissores excitatórios (glutamato, substância P, NE) de neurônios hiperexcitados. <strong>Não age diretamente no GABA</strong>, apesar do nome "pre-GA-balina". Reduz a hiperexcitabilidade neuronal associada à ansiedade, dor neuropática e epilepsia.`,
+        indications: ["TAG", "Dor Neuropática", "Fibromialgia", "Epilepsia (adjuvante)"],
+        warning: "Sedação e tontura frequentes. Potencial de abuso (euforia em doses altas). Ganho de peso."
+      },
+      {
+        scientific: "Hidroxizina",
+        commercial: ["Hixizine", "Prurizin"],
+        class: "Anti-histamínico / Ansiolítico", badge: "badge-outros",
+        mechanism: `<strong>Antagonista H1 (anti-histamínico) de 1ª geração com ação central.</strong> Bloqueia receptores H1 no SNC → sedação e ansiolise. Também ação anticolinérgica. Sem risco de dependência (diferente dos BZDs). Útil em ansiedade aguda quando se deseja evitar BZDs (ex: abuso de substâncias). Efeito rápido (30–60 min).`,
+        indications: ["Ansiedade aguda leve-moderada", "Ansiedade pré-operatória", "Prurido"],
+        warning: "Sedação excessiva. Efeitos anticolinérgicos. Prolongamento de QTc. Não é solução para ansiedade crônica."
+      }
+    ]
+  },
+  {
+    title: "Transtorno de Pânico, TOC e TEPT",
+    subtitle: "Pânico, Transtorno Obsessivo-Compulsivo, Estresse Pós-Traumático",
+    color: "#ffd166",
+    category: "Módulo 3",
+    tags: ["Sertralina", "Paroxetina", "Clomipramina", "Fluvoxamina", "Naltrexona"],
+    overview: `TP, TOC e TEPT compartilham hiper-reatividade de circuitos de medo e falha nos mecanismos de extinção (hipocampo e CPF). No TOC, há disfunção do circuito cortico-estriato-talâmico (CSTC) com hiperatividade orbitofrontal. No TEPT, há déficit de extinção do medo e hiperatividade da amígdala. ISRS são primeira linha para todos.`,
+    pathophysiology: `No <strong>Transtorno de Pânico</strong>, o locus coeruleus (principal núcleo noradrenérgico) dispara excessivamente, gerando ativação simpática súbita (crise). ISRS e IRSN reduzem essa reatividade ao longo do tempo. No <strong>TOC</strong>, o circuito orbitofrontal-estriado-talâmico fica em "loop" — os ISRS modulam esse circuito via 5-HT (doses maiores que na depressão). No <strong>TEPT</strong>, memórias traumáticas ficam "presas" sem extinção — ISRS + prazosina (para pesadelos) são o padrão.`,
+    drugs: [
+      {
+        scientific: "Paroxetina",
+        commercial: ["Aropax", "Paxil"],
+        class: "ISRS", badge: "badge-ssri",
+        mechanism: `<strong>ISRS</strong> com propriedades adicionais: inibe recaptação de NE em doses maiores e tem leve ação anticolinérgica. Aprovado FDA para TP, TOC, TEPT, TAG, fobia social e transtorno disfórico pré-menstrual. Meia-vida curta (~21h) → <strong>maior síndrome de descontinuação</strong> da classe (deve ser retirado gradualmente). Mais sedativo que outros ISRS.`,
+        indications: ["TP", "TOC", "TEPT", "Fobia Social", "TAG"],
+        warning: "Síndrome de descontinuação severa — nunca parar abruptamente. Maior risco de ganho de peso e disfunção sexual dentre os ISRS. Mais teratogênico (evitar no 1° trimestre)."
+      },
+      {
+        scientific: "Clomipramina",
+        commercial: ["Anafranil"],
+        class: "Antidepressivo Tricíclico", badge: "badge-tca",
+        mechanism: `<strong>TCA com potente inibição do SERT</strong> (mais serotoninérgico que outros TCAs). É o mais eficaz para TOC da classe TCA. Seu metabólito desmetilclomipramina inibe NET. No TOC, a hipótese é que a hiperativação do circuito OFC-estriado é modulada pela serotonina — doses altas de clomipramina (até 250mg) são necessárias. ISRS são preferidos por melhor tolerabilidade, mas a clomipramina permanece uma opção para TOC refratário.`,
+        indications: ["TOC (2ª linha)", "Depressão grave", "Ejaculação Precoce (off-label)"],
+        warning: "Todos os efeitos adversos dos TCAs: anticolinérgico, cardiotóxico, sedativo, ganho de peso."
+      },
+      {
+        scientific: "Fluvoxamina",
+        commercial: ["Luvox"],
+        class: "ISRS", badge: "badge-ssri",
+        mechanism: `<strong>ISRS</strong> com alta afinidade pelo receptor sigma-1 (Sig-1R), além do bloqueio do SERT. O receptor sigma-1 modula neuroplasticidade e está envolvido em OCD e psicose. Aprovado especificamente para TOC. Metabolismo hepático intenso (inibidor de CYP1A2 e CYP2C19) → atenção às interações medicamentosas.`,
+        indications: ["TOC", "Fobia Social"],
+        warning: "Muitas interações farmacológicas via CYP. Sedação. Náusea frequente no início."
+      },
+      {
+        scientific: "Prazosina",
+        commercial: ["Minipress"],
+        class: "Antagonista α1-adrenérgico", badge: "badge-alfa2",
+        mechanism: `<strong>Bloqueador α1-adrenérgico</strong> (anti-hipertensivo reclassificado para TEPT). No TEPT, pesadelos e hipervigilância têm componente noradrenérgico intenso (locus coeruleus hiperativo). A prazosina bloqueia receptores α1 no SNC → reduz ativação noradrenérgica noturna → melhora pesadelos e insônia no TEPT. Mecanismo de ação central no SNC é o diferencial.`,
+        indications: ["TEPT (pesadelos)", "Hipertrofia Prostática (uso original)"],
+        warning: "Hipotensão ortostática — tomar ao deitar. Tontura."
+      },
+      {
+        scientific: "Sertralina / Paroxetina",
+        commercial: ["Zoloft, Assert / Aropax, Paxil"],
+        class: "ISRS (1ª linha TEPT)", badge: "badge-ssri",
+        mechanism: `Únicos aprovados pelo FDA especificamente para <strong>TEPT</strong>. A modulação serotoninérgica facilita a <strong>extinção do medo condicionado</strong> ao potencializar a plasticidade do hipocampo e a regulação pré-frontal da amígdala — o mecanismo que está comprometido no TEPT.`,
+        indications: ["TEPT (1ª linha)"],
+        warning: "Ver fichas de sertralina e paroxetina acima."
+      }
+    ]
+  },
+  {
+    title: "Transtorno Bipolar",
+    subtitle: "Bipolar I, Bipolar II, Ciclotimia",
+    color: "#ff6b6b",
+    category: "Módulo 4",
+    tags: ["Lítio", "Valproato", "Quetiapina", "Lamotrigina", "Aripiprazol"],
+    overview: `O TB é caracterizado por oscilações de humor entre depressão e mania/hipomania. A neurobiologia envolve disfunção de vias dopaminérgicas e noradrenérgicas (mania = hiperdopaminergia), associada a falha nos mecanismos de neuroplasticidade e sinalização intracelular (GSK-3β, vias de inositol). O tratamento exige <strong>estabilizadores de humor</strong> como base — antidepressivos isolados podem precipitar mania.`,
+    pathophysiology: `Na <strong>mania</strong>: hiperdopaminergia mesolímbica + excesso noradrenérgico + inflamação. Na <strong>depressão bipolar</strong>: inversão, com hipodopaminergia + déficit serotoninérgico. O lítio age inibindo a GSK-3β (quinase intracelular), reduzindo a excitabilidade neuronal e promovendo neuroproteção. Valproato aumenta GABA. Lamotrigina bloqueia canais de Na+ e reduz liberação de glutamato (excelente para fase depressiva).`,
+    drugs: [
+      {
+        scientific: "Carbonato de Lítio",
+        commercial: ["Carbolitium", "Litiocar"],
+        class: "Estabilizador de Humor", badge: "badge-estab",
+        mechanism: `<strong>Mecanismo de ação único e multifatorial.</strong> Principal alvo: inibe a enzima <strong>GSK-3β</strong> (glicogênio sintase quinase-3β) → reduz fosforilação excessiva de proteínas intracelulares ligadas à hiperatividade neuronal. Também inibe a enzima inositol monofosfatase → depleta inositol → reduz ativação de vias PKC (envolvidas na mania). Além disso, modula canais de Na+, aumenta serotonina e BDNF, e tem efeito neuroprotetor documentado (redução de risco de demência e suicídio). <strong>Efeito antisuicida mais robusto dentre todos os psicofármacos.</strong>`,
+        indications: ["Mania aguda", "Profilaxia TB I", "Depressão Bipolar", "Potencialização de antidepressivos", "Redução de risco suicida"],
+        warning: "Janela terapêutica estreita (0,6–1,2 mEq/L). Litemia obrigatória regularmente. Toxicidade: tremor grosseiro, ataxia, confusão, convulsões. Hipotireoidismo e diabetes insipidus nefrogênico em uso crônico. AINE e diuréticos elevam a litemia. Hidratação adequada é essencial."
+      },
+      {
+        scientific: "Ácido Valpróico / Valproato de Sódio",
+        commercial: ["Depakote", "Depakene", "Valpakine"],
+        class: "Estabilizador de Humor / Anticonvulsivante", badge: "badge-estab",
+        mechanism: `<strong>Múltiplos mecanismos:</strong> (1) Inibe canais de Na+ e Ca2+ voltagem-dependentes → estabiliza membranas neuronais. (2) Aumenta síntese e reduz degradação de GABA (inibe GABA-transaminase) → mais GABA disponível = mais inibição. (3) Inibe a GSK-3β (como o lítio). (4) Inibe histona deacetilases (HDAC) → efeito epigenético neuroprotetor. <strong>Mais eficaz que lítio para ciclagem rápida e estados mistos.</strong>`,
+        indications: ["Mania aguda", "Ciclagem rápida TB", "Estados mistos", "Epilepsia", "Profilaxia de enxaqueca"],
+        warning: "Hepatotoxicidade (rara mas grave). <strong>Teratogênico — contraindicado na gravidez</strong> (espinha bífida, déficit cognitivo). Trombocitopenia. Ganho de peso e queda de cabelo. Síndrome de ovários policísticos em mulheres jovens. Monitorar hemograma e função hepática."
+      },
+      {
+        scientific: "Lamotrigina",
+        commercial: ["Lamictal", "Lamitor"],
+        class: "Anticonvulsivante / Estabilizador", badge: "badge-estab",
+        mechanism: `<strong>Bloqueia canais de Na+ voltagem-dependentes</strong> → reduz disparo neuronal repetitivo. Secundariamente, inibe a liberação de <strong>glutamato</strong> (principal NT excitatório) → neuroproteção e redução da excitabilidade. Efeito antidepressivo no TB por redução da excitotoxicidade glutamatérgica. <strong>A melhor evidência no TB é para prevenção de episódios depressivos</strong> — pouco eficaz para mania.`,
+        indications: ["Depressão Bipolar (prevenção)", "TB II", "Epilepsia"],
+        warning: "Síndrome de Stevens-Johnson (SSJ) / Necrólise Epidérmica Tóxica — raro mas potencialmente fatal. Introdução lentíssima obrigatória (titulação em semanas). Risco aumentado se combinado com valproato (que dobra a meia-vida da lamotrigina)."
+      },
+      {
+        scientific: "Quetiapina",
+        commercial: ["Seroquel", "Queropax"],
+        class: "Antipsicótico Atípico", badge: "badge-atipico",
+        mechanism: `<strong>Antagonista D2, 5-HT2A, H1, α1 e α2.</strong> No TB, aprovada tanto para mania quanto para depressão bipolar. O antagonismo 5-HT2A potencializa dopamina na via mesocortical (benefício cognitivo e antidepressivo). O metabólito ativo norquetiapina inibe NET (recaptação de noradrenalina) → contribui para efeito antidepressivo. Antagonismo H1 → sedação (útil para insônia no TB).`,
+        indications: ["Mania Bipolar", "Depressão Bipolar", "Esquizofrenia", "TAG (adjuvante)"],
+        warning: "Síndrome metabólica: ganho de peso, hiperglicemia, dislipidemia. Sedação. Monitorar glicemia e lipídeos."
+      },
+      {
+        scientific: "Aripiprazol",
+        commercial: ["Abilify", "Aristada", "Arip"],
+        class: "Antipsicótico Atípico", badge: "badge-atipico",
+        mechanism: `<strong>Agonista parcial D2 e 5-HT1A + antagonista 5-HT2A.</strong> Inovação conceitual: ao invés de bloquear completamente o D2 (como outros antipsicóticos), age como <strong>estabilizador dopaminérgico</strong> — em vias hiperdopaminérgicas (mesolímbica, na mania) funciona como antagonista parcial (reduz atividade), enquanto em vias hipodopaminérgicas (mesocortical) funciona como agonista parcial (aumenta atividade). Menor impacto metabólico. Pode causar acatisia.`,
+        indications: ["Mania Bipolar (aguda e manutenção)", "Esquizofrenia", "Autismo (irritabilidade)", "Depressão (adjuvante)"],
+        warning: "Acatisia (inquietação motora) é efeito adverso característico. Ativação/agitação nas primeiras semanas. Menor ganho de peso que outros atípicos."
+      }
+    ]
+  },
+  {
+    title: "Esquizofrenia e Espectro Psicótico",
+    subtitle: "Esquizofrenia, Transtorno Esquizoafetivo, Psicose Breve",
+    color: "#cc88ff",
+    category: "Módulo 5",
+    tags: ["Haloperidol", "Clozapina", "Risperidona", "Olanzapina", "Aripiprazol"],
+    overview: `A esquizofrenia é caracterizada por sintomas positivos (alucinações, delírios, desorganização), negativos (embotamento afetivo, alogia, avolição) e cognitivos. A hipótese dopaminérgica central: <strong>hiperdopaminergia mesolímbica</strong> (via positivos) e <strong>hipodopaminergia mesocortical</strong> (via negativos/cognitivos). Todos os antipsicóticos bloqueiam D2 — o diferencial dos atípicos é o antagonismo 5-HT2A adicional.`,
+    pathophysiology: `A hipótese mais atual integra: (1) Hiperdopaminergia mesolímbica → sintomas positivos. (2) Hipodopaminergia mesocortical (CPF) → sintomas negativos e cognitivos. (3) Hipofunção de receptores NMDA (glutamato) no interneurônio GABAérgico → desinibição dopaminérgica mesolímbica. (4) Hipótese neuroinflamatória. Os antipsicóticos atípicos, ao bloquear 5-HT2A no CPF, "liberam" dopamina nessa via → melhoram levemente sintomas negativos e cognitivos.`,
+    drugs: [
+      {
+        scientific: "Haloperidol",
+        commercial: ["Haldol"],
+        class: "Antipsicótico Típico (1ª geração)", badge: "badge-tipico",
+        mechanism: `<strong>Antagonista D2 potente e seletivo.</strong> Bloqueio D2 na via mesolímbica → redução de alucinações e delírios. Sem ação 5-HT2A significativa. Consequência: bloqueio D2 também na via nigroestriatal → <strong>sintomas extrapiramidais (SEP)</strong>: parkinsonismo, distonia aguda, acatisia, discinesia tardia. Bloqueio D2 na via tuberoinfundibular → hiperprolactinemia (galactorreia, amenorreia, disfunção sexual). Ainda amplamente usado em crises agudas (IM) por potência e custo.`,
+        indications: ["Esquizofrenia (aguda/crônica)", "Psicose aguda", "Agitação psicomotora", "Delirium (hospitalar)", "Síndrome de Tourette"],
+        warning: "Alto risco de SEP e discinesia tardia (irreversível). Síndrome Neuroléptica Maligna (SNM) — emergência rara mas fatal. Prolongamento QTc."
+      },
+      {
+        scientific: "Clozapina",
+        commercial: ["Leponex", "Clozapil"],
+        class: "Antipsicótico Atípico", badge: "badge-atipico",
+        mechanism: `<strong>O antipsicótico mais eficaz disponível</strong> — único aprovado para esquizofrenia refratária (falha a 2 antipsicóticos). Perfil receptor extremamente amplo: fraco antagonista D2, forte antagonista 5-HT2A, 5-HT2C, D4, H1, M1, α1, α2. A fraca afinidade pelo D2 explica os mínimos SEP. A forte ação 5-HT2A/D4 melhora sintomas negativos e cognitivos. Ação H1 + M1 → sedação e ganho de peso intensos. Único fármaco com redução comprovada do risco de suicídio na esquizofrenia.`,
+        indications: ["Esquizofrenia refratária (2+ antipsicóticos falharam)", "Redução de suicídio em psicose", "Discinesia Tardia refratária"],
+        warning: "<strong>AGRANULOCITOSE</strong> (1–2%) — potencialmente fatal. Exige monitorização obrigatória do hemograma (semanal por 6 meses, depois quinzenal). Convulsões dose-dependente. Síndrome metabólica grave. Miocardite (rara). Sialorreia intensa. Prescrição controlada/registrada."
+      },
+      {
+        scientific: "Risperidona",
+        commercial: ["Risperdal", "Risperidon"],
+        class: "Antipsicótico Atípico (2ª geração)", badge: "badge-atipico",
+        mechanism: `<strong>Antagonista D2 + 5-HT2A</strong> (ratio 5-HT2A/D2 favorável — menos SEP que haloperidol, mas em doses altas pode causar SEP). Também bloqueia α1, α2 e H1. Disponível em formulação de <strong>depósito injetável de longa ação</strong> (Risperdal Consta, Risperdal Microspheres) → melhora adesão. Hiperprolactinemia pode ocorrer (mais que outros atípicos, pois o metabólito ativo paliperidona penetra a barreira hematoencefálica).`,
+        indications: ["Esquizofrenia", "Mania Bipolar", "Autismo (irritabilidade em ≥5 anos)"],
+        warning: "SEP em doses altas. Hiperprolactinemia. Ganho de peso moderado. Hipotensão ortostática."
+      },
+      {
+        scientific: "Olanzapina",
+        commercial: ["Zyprexa", "Olanzin"],
+        class: "Antipsicótico Atípico", badge: "badge-atipico",
+        mechanism: `<strong>Antagonista D2, 5-HT2A, 5-HT2C, H1, M1, M3.</strong> Bloqueio 5-HT2C → desinibição de DA e NE no CPF e desinibição de neurônios histaminérgicos → <strong>aumento de apetite e ganho de peso intenso</strong> (inibição da saciedade). Bloqueio M3 → hiperglicemia (reduz liberação de insulina pelo pâncreas). Uma das maiores eficácias antipsicóticas, mas maior impacto metabólico. Disponível IM para agitação aguda.`,
+        indications: ["Esquizofrenia", "Mania Bipolar", "Depressão Bipolar (Symbyax: olanzapina+fluoxetina)"],
+        warning: "Maior ganho de peso e risco de diabetes entre os atípicos. Síndrome metabólica. Sedação."
+      },
+      {
+        scientific: "Paliperidona",
+        commercial: ["Invega", "Xeplion (depot)"],
+        class: "Antipsicótico Atípico", badge: "badge-atipico",
+        mechanism: `<strong>Metabólito ativo da risperidona</strong> (9-hidroxirisperidona). Perfil similar à risperidona. Disponível em formulação de depósito mensal (Xeplion) e trimestral (Trevicta) → revoluciona adesão. Excreção renal (não hepática) → menos interações e útil em hepatopatas.`,
+        indications: ["Esquizofrenia", "Transtorno Esquizoafetivo"],
+        warning: "Hiperprolactinemia. Ajuste em insuficiência renal."
+      },
+      {
+        scientific: "Ziprasidona",
+        commercial: ["Geodon", "Zeldox"],
+        class: "Antipsicótico Atípico", badge: "badge-atipico",
+        mechanism: `<strong>Antagonista D2, 5-HT2A + inibidor de recaptação de 5-HT e NE</strong> (único antipsicótico com essa propriedade). Menor impacto metabólico (pouco ganho de peso). Bloqueia 5-HT1A (agonismo parcial) → potencial antidepressivo. <strong>Prolongamento de QTc</strong> é a principal limitação.`,
+        indications: ["Esquizofrenia", "Mania Bipolar (aguda)"],
+        warning: "Prolongamento de QTc — contraindicado em arritmias. Deve ser tomado com alimentos (absorção dobra). Monitorar ECG."
+      }
+    ]
+  },
+  {
+    title: "Borderline e Transtornos Dissociativos",
+    subtitle: "Transtorno de Personalidade Borderline, Dissociação, TDI",
+    color: "#ff9a9a",
+    category: "Módulo 6",
+    tags: ["Topiramato", "Naltrexona", "Quetiapina", "Lamotrigina", "ISRS"],
+    overview: `O TPB não tem medicamento específico aprovado — o tratamento farmacológico é <strong>sintomático e adjuvante à psicoterapia (DBT)</strong>. A neurobiologia envolve hiperreatividade amigdalar, disfunção do CPF (regulação emocional comprometida) e desregulação opioide endógena (dissociação/automutilação). Nos transtornos dissociativos, o foco é tratar comorbidades (TEPT, ansiedade, depressão).`,
+    pathophysiology: `No TPB: amígdala hipersensível + falha de modulação pré-frontal = tempestades emocionais. Sistema opioide endógeno desregulado explica a dissociação e o alívio da automutilação (β-endorfinas). Na dissociação crônica: altering states podem ter base em sistemas noradrenérgicos e opioides. A naltrexona (bloqueador opioide) pode reduzir automutilação e dissociação.`,
+    drugs: [
+      {
+        scientific: "Naltrexona",
+        commercial: ["Revia", "Vivitrol"],
+        class: "Antagonista Opioide", badge: "badge-outros",
+        mechanism: `<strong>Antagonista puro dos receptores opioides μ, κ e δ.</strong> Na automutilação do TPB, acredita-se que a dor física libera β-endorfinas → alívio emocional via sistema opioide. A naltrexona bloqueia esse "reward loop" → reduz a compulsão por automutilação. Na dissociação associada ao TPB, o sistema κ-opioide (disfórico) está ativado — naltrexona o bloqueia → redução de sintomas dissociativos.`,
+        indications: ["Automutilação no TPB", "Dissociação no TPB", "Dependência de álcool", "Dependência de opioides"],
+        warning: "Contraindicado em dependentes de opioides (precipita abstinência grave). Hepatotoxicidade em doses altas. Deve-se ter cuidado perioperatório (bloqueia analgesia opioide)."
+      },
+      {
+        scientific: "Topiramato",
+        commercial: ["Topamax", "Topira"],
+        class: "Anticonvulsivante", badge: "badge-estab",
+        mechanism: `<strong>Múltiplos mecanismos:</strong> bloqueia canais de Na+, potencializa GABA, antagoniza receptores de glutamato (AMPA/kainato) e inibe anidrase carbônica. No TPB, evidências para redução de impulsividade e raiva explosiva. Também usado para binge eating e como adjuvante no TB. O antagonismo glutamatérgico pode modular a hiperexcitabilidade amigdalar.`,
+        indications: ["Impulsividade/raiva no TPB (off-label)", "Epilepsia", "Enxaqueca (profilaxia)", "Binge Eating"],
+        warning: "Comprometimento cognitivo ('dopamax') — problemas de memória e concentração. Nefrolitíase. Acidose metabólica. Perda de peso (pode ser desejada ou não)."
+      },
+      {
+        scientific: "Quetiapina (baixa dose)",
+        commercial: ["Seroquel"],
+        class: "Antipsicótico Atípico", badge: "badge-atipico",
+        mechanism: `Em doses baixas (25–100mg), o antagonismo H1 e 5-HT2A domina (sedação, ansiolise, redução de ideação) sem o pleno bloqueio D2. Amplamente prescrita no TPB para <strong>insônia, ansiedade, impulsividade e episódios pseudopsicóticos</strong>. Não é tratamento de primeira linha mas de uso generalizado.`,
+        indications: ["Sintomas psicóticos-like no TPB", "Insônia no TPB", "Ansiedade intensa"],
+        warning: "Síndrome metabólica. Sedação. Uso deve ser criterioso e com avaliação contínua."
+      },
+      {
+        scientific: "Lamotrigina",
+        commercial: ["Lamictal"],
+        class: "Anticonvulsivante / Estabilizador", badge: "badge-estab",
+        mechanism: `No TPB, estudos mostram redução de <strong>labilidade emocional e impulsividade agressiva</strong> via bloqueio de canais de Na+ e redução de glutamato. Mecanismo análogo ao efeito no TB (fase depressiva). Uma das poucas intervenções farmacológicas com evidência para TPB em ensaios clínicos.`,
+        indications: ["Labilidade emocional no TPB", "TB II", "Epilepsia"],
+        warning: "Stevens-Johnson: titulação lenta obrigatória. Risco aumentado com valproato."
+      },
+      {
+        scientific: "ISRS (Fluoxetina, Sertralina)",
+        commercial: ["Prozac, Zoloft"],
+        class: "ISRS", badge: "badge-ssri",
+        mechanism: `No TPB, a modulação serotoninérgica reduz <strong>impulsividade e disforia</strong> (não trata o transtorno, mas melhora sintomas afetivos). A serotonina tem papel crítico no controle inibitório pré-frontal sobre a amígdala. Também tratam depressão e ansiedade comórbidas (muito frequentes no TPB).`,
+        indications: ["Depressão e ansiedade no TPB", "Impulsividade leve-moderada"],
+        warning: "Não são tratamentos específicos para TPB. Risco de ativação/desinibição em alguns pacientes."
+      }
+    ]
+  },
+  {
+    title: "TDAH e Transtornos do Neurodesenvolvimento",
+    subtitle: "TDAH, Dislexia, DCD, Tiques/Tourette",
+    color: "#ffd700",
+    category: "Módulo 7",
+    tags: ["Metilfenidato", "Anfetamina", "Atomoxetina", "Guanfacina", "Clonidina"],
+    overview: `O TDAH é caracterizado por desatenção, hiperatividade e impulsividade, com base neurobiológica em déficit de dopamina e noradrenalina no córtex pré-frontal (CPF) — especialmente no circuito pré-frontal-estriado-cerebelar. O CPF usa DA e NE para regular atenção, memória de trabalho e controle inibitório. Estimulantes aumentam esses neurotransmissores no CPF, melhorando a função executiva.`,
+    pathophysiology: `O CPF em repouso depende de DA (via D1) e NE (via α2A) para manter representações na memória de trabalho e suprimir distrações. No TDAH, o tônus DA/NE no CPF é insuficiente → o sistema límbico "supera" o controle executivo → comportamento impulsivo/distrátil. Estimulantes aumentam DA e NE no CPF (e no estriado). Doses terapêuticas aumentam gradualmente — doses abusivas liberam DA em burst no estriado (recompensa/adição).`,
+    drugs: [
+      {
+        scientific: "Metilfenidato",
+        commercial: ["Ritalina", "Ritalina LA", "Concerta", "Rubifen", "Medikinet"],
+        class: "Psicoestimulante", badge: "badge-psicoest",
+        mechanism: `<strong>Bloqueia transportadores DAT (dopamina) e NET (noradrenalina)</strong> → aumenta DA e NE na fenda sináptica, especialmente no CPF e estriado. Mecanismo oposto ao das anfetaminas (que forçam liberação ativa; metilfenidato apenas bloqueia recaptação). Concentração preferencial no CPF em doses terapêuticas → melhora memória de trabalho, atenção seletiva e controle inibitório. Formulações de liberação prolongada (Concerta, Ritalina LA) garantem cobertura ao longo do dia e reduzem risco de abuso.`,
+        indications: ["TDAH (crianças ≥6 anos, adolescentes, adultos)", "Narcolepsia (off-label)"],
+        warning: "Supressão do apetite e do crescimento em crianças (monitorar). Elevação de PA e FC. Insônia se tomado tarde. Potencial de abuso (cuidado em histórico de SUDs). Contraindicado em glaucoma, hipertireoidismo, arritmias. Pode desmascarar ou piorar tiques."
+      },
+      {
+        scientific: "Lisdexanfetamina",
+        commercial: ["Vyvanse"],
+        class: "Psicoestimulante (pró-fármaco)", badge: "badge-psicoest",
+        mechanism: `<strong>Pró-fármaco de d-anfetamina.</strong> Após absorção oral, enzimas eritrocitárias clivam a lisina da molécula → liberam d-anfetamina gradualmente. A anfetamina entra nas vesículas pré-sinápticas via VMAT2 e também reverte os transportadores DAT/NET → <strong>liberação ativa de DA e NE</strong> (mecanismo mais potente que o metilfenidato). Pró-fármaco = absorção mais estável, menor pico e vale, menor potencial de abuso que d-anfetamina isolada. Aprovado também para Binge Eating Disorder.`,
+        indications: ["TDAH adultos e crianças ≥6 anos", "Transtorno de Compulsão Alimentar Periódica"],
+        warning: "Similar ao metilfenidato. Efeitos cardiovasculares. Potencial de abuso menor que anfetaminas tradicionais. Não esmagável/intranasal (forma pró-fármaco reduz abuso)."
+      },
+      {
+        scientific: "Atomoxetina",
+        commercial: ["Strattera"],
+        class: "ISRN (não-estimulante)", badge: "badge-snri",
+        mechanism: `<strong>Inibidor Seletivo da Recaptação de Noradrenalina (ISRN).</strong> Bloqueia preferentemente o NET no CPF → aumenta NE e, indiretamente, DA no CPF (o NET no CPF recapta tanto NE quanto DA, pois há poucos DAT no CPF). <strong>Não estimulante → sem potencial de abuso</strong> → escolha para pacientes com histórico de SUDs ou onde estimulantes são contraindicados. Efeito após 2–4 semanas (semelhante aos antidepressivos). Cobertura 24h.`,
+        indications: ["TDAH (alternativa não-estimulante)", "TDAH + ansiedade comórbida", "TDAH + tics"],
+        warning: "Hepatotoxicidade rara. Aumento de pensamentos suicidas em crianças/adolescentes (black box). Ideação suicida — monitorar. Aumento de PA e FC (menor que estimulantes). Efeito sexual em adultos."
+      },
+      {
+        scientific: "Guanfacina (LP)",
+        commercial: ["Intuniv"],
+        class: "Agonista α2A-adrenérgico", badge: "badge-alfa2",
+        mechanism: `<strong>Agonista seletivo do receptor α2A pré e pós-sináptico no CPF.</strong> Os receptores α2A no CPF são fundamentais para manter a atividade das redes de memória de trabalho e controle inibitório — a noradrenalina endógena os ativa; a guanfacina os estimula diretamente. <strong>Fortalece conexões pré-frontais</strong> sem liberar monoaminas (mecanismo totalmente diferente dos estimulantes). Reduz hiperatividade e impulsividade mais do que desatenção.`,
+        indications: ["TDAH (monoterapia ou adjuvante)", "TDAH + tiques", "TEPT (pesadelos, off-label)"],
+        warning: "Hipotensão e bradicardia. Sedação. Nunca parar abruptamente (rebote hipertensivo). Não deve ser substituído pela clonidina (seletividade diferente)."
+      },
+      {
+        scientific: "Clonidina",
+        commercial: ["Atensina"],
+        class: "Agonista α2-adrenérgico", badge: "badge-alfa2",
+        mechanism: `<strong>Agonista α2 (menos seletivo que a guanfacina)</strong>. Age nos receptores α2A do CPF (melhora atenção/controle) mas também nos α2B e α2C. Efeito hipotensor periférico mais pronunciado. No TDAH, mais eficaz para hiperatividade/impulsividade e tiques do que para desatenção. Também usado em insônia no TDAH e para redução de sintomas de abstinência de opioides.`,
+        indications: ["TDAH c/ tiques (Tourette)", "Insônia no TDAH", "Hipertensão", "Abstinência de opioides"],
+        warning: "Sedação intensa. Hipotensão. Não parar abruptamente. Menos específico que a guanfacina para TDAH."
+      }
+    ]
+  },
+  {
+    title: "Autismo e Deficiência Intelectual",
+    subtitle: "Transtorno do Espectro Autista, DI, Síndrome de Fragile X",
+    color: "#66ccff",
+    category: "Módulo 8",
+    tags: ["Risperidona", "Aripiprazol", "Metilfenidato", "Fluoxetina", "Memantina"],
+    overview: `Não há fármaco que trate os sintomas "centrais" do TEA (comunicação social, comportamentos repetitivos). O tratamento farmacológico foca em <strong>sintomas-alvo</strong>: irritabilidade/agressividade, hiperatividade, rituais obsessivos, insônia e ansiedade. Na DI, o manejo é semelhante — tratar comorbidades psiquiátricas com atenção ao perfil de efeitos adversos (maior vulnerabilidade a SEP, sedação e efeitos cognitivos).`,
+    pathophysiology: `O TEA tem heterogeneidade neurobiológica enorme. Hipóteses: excesso de sinalização glutamatérgica/excitatória vs. inibitória (desequilíbrio E/I); disregulação de sistemas serotoninérgicos (observados níveis elevados de 5-HT no sangue); alterações em oxitocina; disfunção de interneurônios GABAérgicos. Na Síndrome do X Frágil: excesso de sinalização mGluR5 (estudos com antagonistas mGluR5 em fase de pesquisa).`,
+    drugs: [
+      {
+        scientific: "Risperidona",
+        commercial: ["Risperdal"],
+        class: "Antipsicótico Atípico", badge: "badge-atipico",
+        mechanism: `<strong>Único aprovado FDA para irritabilidade no TEA (≥5 anos).</strong> Antagonismo D2 + 5-HT2A. A irritabilidade, agressividade e automutilação no TEA têm componente dopaminérgico e serotoninérgico — o bloqueio D2/5-HT2A reduz esses comportamentos. Não trata os sintomas centrais do autismo.`,
+        indications: ["Irritabilidade/agressividade no TEA", "Comportamento Autolesivo no TEA"],
+        warning: "Ganho de peso significativo. Hiperprolactinemia. SEP. Sedação. Usar a menor dose eficaz."
+      },
+      {
+        scientific: "Aripiprazol",
+        commercial: ["Abilify"],
+        class: "Antipsicótico Atípico", badge: "badge-atipico",
+        mechanism: `<strong>2º aprovado FDA para irritabilidade no TEA.</strong> Agonista parcial D2 (estabilizador dopaminérgico) + antagonista 5-HT2A. Menor ganho de peso que a risperidona → preferido quando metabolismo é preocupação. Pode causar acatisia (mais que risperidona) — monitorar.`,
+        indications: ["Irritabilidade no TEA (≥6 anos)", "Mania Bipolar", "Esquizofrenia"],
+        warning: "Acatisia. Ativação/agitação. Monitorar peso e lipídeos (menor risco vs outros atípicos)."
+      },
+      {
+        scientific: "Metilfenidato",
+        commercial: ["Ritalina", "Concerta"],
+        class: "Psicoestimulante", badge: "badge-psicoest",
+        mechanism: `No TEA com TDAH comórbido, metilfenidato reduz hiperatividade e impulsividade com eficácia menor do que no TDAH isolado (taxa de resposta ~50% vs ~75% no TDAH puro). Maior sensibilidade a efeitos adversos no TEA (irritabilidade, estereotipias). Começar com doses baixas.`,
+        indications: ["TDAH comórbido no TEA"],
+        warning: "Maior risco de irritabilidade, choro e agitação no TEA vs TDAH puro. Titulação lenta."
+      },
+      {
+        scientific: "Fluoxetina / Fluvoxamina",
+        commercial: ["Prozac / Luvox"],
+        class: "ISRS", badge: "badge-ssri",
+        mechanism: `No TEA, a modulação serotoninérgica pode reduzir <strong>comportamentos repetitivos e rituais</strong> (que têm similaridade neurobiológica com TOC — disfunção do circuito CSTC). Evidências moderadas. Fluvoxamina tem mais estudos para repetitividade no TEA em adultos.`,
+        indications: ["Comportamentos repetitivos no TEA", "Ansiedade e TOC comórbidos no TEA"],
+        warning: "Maior sensibilidade a ativação/agitação e desinibição comportamental no TEA. Iniciar com doses menores."
+      },
+      {
+        scientific: "Memantina",
+        commercial: ["Ebixa", "Axura", "Namenda"],
+        class: "Antagonista NMDA", badge: "badge-outros",
+        mechanism: `<strong>Antagonista não-competitivo de baixa afinidade dos receptores NMDA</strong> (glutamato). Aprovada para Doença de Alzheimer (reduz excitotoxicidade glutamatérgica). No TEA, a hipótese de desequilíbrio excitação/inibição levou a estudos com memantina — resultados mistos, mas alguns mostram melhora de linguagem e comportamento social. Uso off-label.`,
+        indications: ["TEA (linguagem, comportamento social — off-label)", "Doença de Alzheimer", "DI na Síndrome do X Frágil (pesquisa)"],
+        warning: "Tontura, cefaleia. Confusão em doses altas. Evidência ainda limitada para TEA."
+      }
+    ]
+  }
+];
+
+function buildModulesGrid() {
+  const grid = document.getElementById('modulesGrid');
+  grid.innerHTML = MODULES.map((m, i) => `
+    <div class="module-card" style="--card-color:${m.color}" onclick="showModule(${i})">
+      <div class="module-num">${m.category}</div>
+      <div class="module-title">${m.title}</div>
+      <div class="module-desc">${m.subtitle}</div>
+      <div class="module-drugs">${m.tags.slice(0,4).map(t => `<span class="drug-tag">${t}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+function showPage(id) {
+  document.querySelectorAll('.content-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  updateNav(id);
+  window.scrollTo(0, 0);
+}
+
+function updateNav(id) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (id === 'home') document.querySelectorAll('.nav-btn')[0].classList.add('active');
+  if (id === 'intro') document.querySelectorAll('.nav-btn')[1].classList.add('active');
+}
+
+function showModule(idx) {
+  const m = MODULES[idx];
+  const content = document.getElementById('moduleContent');
+
+  const drugsHTML = m.drugs.map((d, di) => `
+    <div class="drug-card" id="dc-${idx}-${di}">
+      <div class="drug-card-header" onclick="toggleDrug('dc-${idx}-${di}')">
+        <span class="drug-class-badge ${d.badge}">${d.class}</span>
+        <div class="drug-names">
+          <div class="drug-scientific">${d.scientific}</div>
+          <div class="drug-commercial">${d.commercial.map(c => `<span>${c}</span>`).join('')}</div>
+        </div>
+        <span class="expand-icon">▾</span>
+      </div>
+      <div class="drug-card-body">
+        <div class="mech-title">⬡ Mecanismo de ação</div>
+        <div class="mech-text">${d.mechanism.replace(/\n/g,'<br>')}</div>
+        <div class="mech-title">✦ Indicações</div>
+        <div class="indication-row">${d.indications.map(i => `<span class="ind-badge">${i}</span>`).join('')}</div>
+        ${d.warning ? `<div class="warning-box">${d.warning}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  content.innerHTML = `
+    <div class="disorder-header">
+      <div class="disorder-category" style="color:${m.color}">${m.category}</div>
+      <div class="disorder-title">${m.title}</div>
+      <div class="disorder-subtitle">${m.subtitle}</div>
+    </div>
+    <div class="progress-row">
+      <span style="font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;">Módulo ${parseInt(m.category.split(' ')[1])} de ${MODULES.length}</span>
+      <div class="progress-bar"><div class="progress-fill" style="width:${(parseInt(m.category.split(' ')[1])/MODULES.length)*100}%;background:${m.color}"></div></div>
+    </div>
+    <div class="section-block">
+      <div class="section-label">Visão geral clínica</div>
+      <div class="info-box"><p>${m.overview}</p></div>
+    </div>
+    <div class="section-block">
+      <div class="section-label">Neurobiologia & fisiopatologia</div>
+      <div class="info-box"><p>${m.pathophysiology}</p></div>
+    </div>
+    <div class="section-block">
+      <div class="section-label">Psicofármacos — clique para expandir mecanismo</div>
+      <div class="drugs-list">${drugsHTML}</div>
+    </div>
+    ${idx < MODULES.length - 1 ? `
+    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;">
+      <button class="back-btn" style="color:${MODULES[idx+1].color};border-color:rgba(255,255,255,0.1);" onclick="showModule(${idx+1})">Próximo: ${MODULES[idx+1].title} →</button>
+    </div>` : ''}
+  `;
+
+  document.querySelectorAll('.content-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-module').classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  window.scrollTo(0, 0);
+}
+
+function toggleDrug(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+buildModulesGrid();
+</script>
+</body>
+</html>
